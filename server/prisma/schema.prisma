@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Criticality {
+  low
+  medium
+  high
+  critical
+}
+
+enum Provider {
+  aws
+  gcp
+  azure
+}
+
+enum Environment {
+  production
+  staging
+  development
+}
+
+enum ScanStatus {
+  PENDING
+  IN_PROGRESS
+  SUCCEEDED
+  FAILED
+}
+
+model Resource {
+  id            String      @id
+  name          String
+  type          String
+  provider      Provider
+  region        String
+  environment   Environment
+  criticality   Criticality
+  tags          String[]
+  owner         String
+  openIssues    Int         @map("open_issues")
+  lastScannedAt DateTime?   @map("last_scanned_at") @db.Timestamptz(3)
+  scanRevision  Int         @default(0) @map("scan_revision")
+  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
+  scans         Scan[]
+
+  @@index([provider])
+  @@index([environment])
+  @@index([criticality])
+  @@map("resources")
+}
+
+model Scan {
+  id            String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  resourceId    String     @map("resource_id")
+  status        ScanStatus @default(PENDING)
+  createdAt     DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  startedAt     DateTime?  @map("started_at") @db.Timestamptz(3)
+  completedAt   DateTime?  @map("completed_at") @db.Timestamptz(3)
+  issuesFound   Int?       @map("issues_found")
+  failureReason String?    @map("failure_reason")
+  resource      Resource   @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+
+  @@index([resourceId, createdAt(sort: Desc)])
+  @@map("scans")
+}
