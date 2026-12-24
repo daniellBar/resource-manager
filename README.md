@@ -4,7 +4,7 @@ A full-stack cloud resource management dashboard for browsing cloud resources, r
 
 The project focuses on frontend architecture, asynchronous operations, real-time communication, and data consistency across the client and server.
 
-**[Live Demo](YOUR_CLIENT_URL)**
+**[Live Demo](https://resource-manager-kc3f.onrender.com/)**
 
 ## Features
 
