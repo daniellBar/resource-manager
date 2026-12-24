@@ -6,6 +6,8 @@ The project focuses on frontend architecture, asynchronous operations, real-time
 
 **[Live Demo](https://resource-manager-kc3f.onrender.com/)**
 
+![Cloud Resource Manager dashboard](./docs/images/dashboard.png)
+
 ## Features
 
 - Browse a simulated cloud resource inventory across AWS, Azure, and GCP.
