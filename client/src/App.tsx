@@ -4,7 +4,7 @@ import { useMedia } from "react-use";
 import { configureScanStateReconciliation } from "./entities/resource/cache/scanStateReconciliation";
 import { router } from "./router/Router";
 import { ToastProvider } from "./shared/ui/Toast/Toast";
-import { DesktopOnlyScreen } from "./features/resources/pages/DesktopOnlyScreen/DesktopOnlyScreen";
+import { DesktopOnlyScreen } from "./pages/DesktopOnlyScreen/DesktopOnlyScreen";
 
 const queryClient = new QueryClient({
   defaultOptions: {
