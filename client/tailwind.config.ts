@@ -11,7 +11,7 @@ export default {
         },
       },
       animation: {
-        "table-fetch": "table-fetch 1.2s ease-in-out infinite",
+        "table-fetch": "table-fetch 0.8s linear infinite",
       },
       colors: {
         ui: {
